@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-dpkg-genbuilddeps"
+tier = 3
+stability = "beta"
+language = "rust"
+description = "dpkg-genbuilddeps-compatible build-deps generator wrapper (devscripts)"
+upstream = []
+
+[contract]
+provides = ["dpkg-genbuilddeps", "sigmaos-dpkg-genbuilddeps"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "none"
