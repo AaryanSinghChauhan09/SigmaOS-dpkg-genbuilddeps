@@ -6,7 +6,7 @@ dpkg-genbuilddeps-compatible build-deps generator wrapper (devscripts)
 
 SigmaOS-dpkg-genbuilddeps is a SigmaOS component. **Language:** rust · **Tier:** 3 · **Stability:** beta
 
-**Provides:** `dpkg-genbuilddeps` `sigmaos-dpkg-genbuilddeps`
+**Provides:** `dpkg-genbuilddeps`, `sigmaos-dpkg-genbuilddeps`
 
 **Depends on:** (none)
 
