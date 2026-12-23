@@ -9,6 +9,14 @@
 - **Depends on:** system `dpkg`, `dpkg-depcheck` (final delegation).
 - **Agent rules:** see AGENTS.md.
 
+### Debian-Track Readiness (Debian/Mint-style stability)
+
+1. **dpkg parity** — this is a `dpkg-dev`/`debhelper`-family tool; keep
+   semantics aligned with Debian trixie's `dpkg` so packages built for
+   `trixie-sigmaos` remain installable by stock `dpkg`.
+2. **Verification** — validate generated control fields and build
+   artifacts with `dpkg-deb --info`/`lintian` in CI.
+
 <!-- sigmaos-whats-next:begin -->
 
 ## What's next
