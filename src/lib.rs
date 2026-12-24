@@ -53,14 +53,14 @@ pub fn run(args: &[String], prog: &str) -> i32 {
                     "Usage: {} [options] [<arg> ...]\nBuild package and generate build dependencies.\nAll args are passed to dpkg-buildpackage.\nOptions:\n   -h, --help     This help\n   -v, --version  Report version and exit\n",
                     name
                 );
-                return 1;
+                return 0;
             }
             "-v" | "--version" => {
                 println!("{} wrapper for dpkg-depcheck:", name);
                 // `set -e`: a failing dpkg-depcheck aborts with its own
-                // status before `exit 1` is reached.
+                // status before `exit 0` is reached.
                 match run_depcheck(&["--version".to_string()]) {
-                    Ok(0) => return 1,
+                    Ok(0) => return 0,
                     Ok(code) => return code,
                     Err(()) => {
                         cmd_not_found(prog, 21);

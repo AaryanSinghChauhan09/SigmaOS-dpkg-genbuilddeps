@@ -1,10 +1,13 @@
 # STATUS — SigmaOS-dpkg-genbuilddeps
 
 - **State:** Implemented, verified.
-- **Verification:** 13/13 differential cases byte-identical vs devscripts
-  `dpkg-genbuilddeps` (help/version/rules/build-essential gates,
-  set -e 127 quirk, bash line-number diagnostics); `cargo test` green;
-  clippy `-D warnings` clean; `cargo fmt` clean.
+- **Verification:** re-verified byte-identical vs devscripts 2.26.18
+  `dpkg-genbuilddeps.sh` across ~15 stubbed scenarios (help/version exit
+  codes, rules/build-essential gates, depcheck arg pass-through, exit-3
+  propagation, command-not-found 127 + bash line-number diagnostics,
+  argv[0]-dependent messages). Fixed two real divergences: `--help` and
+  `--version` now exit 0 like upstream `exit 0` (were 1). `cargo test`
+  5/5 green; clippy `-D warnings` clean; `cargo fmt` clean.
 - **Provides:** dpkg-genbuilddeps, sigmaos-dpkg-genbuilddeps
 - **Depends on:** system `dpkg`, `dpkg-depcheck` (final delegation).
 - **Agent rules:** see AGENTS.md.

@@ -30,11 +30,11 @@ fn run(dir: &PathBuf, args: &[&str]) -> (String, i32) {
 }
 
 #[test]
-fn help_exits_one() {
+fn help_exits_zero() {
     let d = fixture("help");
     let (out, rc) = run(&d, &["-h"]);
     assert!(out.starts_with("Usage: dpkg-genbuilddeps"));
-    assert_eq!(rc, 1);
+    assert_eq!(rc, 0);
 }
 
 #[test]
@@ -42,8 +42,8 @@ fn version_reports_wrapper() {
     let d = fixture("version");
     let (out, rc) = run(&d, &["--version"]);
     assert!(out.contains("dpkg-genbuilddeps wrapper for dpkg-depcheck:"));
-    // dpkg-depcheck absent on test systems → bash-style 127.
-    assert!(rc == 1 || rc == 127);
+    // dpkg-depcheck absent → bash-style 127; present and healthy → 0.
+    assert!(matches!(rc, 0 | 127));
 }
 
 #[test]
